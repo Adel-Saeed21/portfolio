@@ -104,8 +104,61 @@
       "visible": true,
       "items": [
         {
+          "id": "melodix",
+          "image": "/projects/melodix.webp",
+          "title": {
+            "ar": "Melodix",
+            "en": "Melodix"
+          },
+          "subtitle": {
+            "ar": "مشغّل موسيقى وفيديو — Flutter",
+            "en": "Music & video player — Flutter"
+          },
+          "description": {
+            "ar": "مشغّل موسيقى وفيديو لأندرويد يعمل دون إنترنت على وسائط الهاتف، مبني بـ Flutter بالبنية النظيفة (حوالي 40 ألف سطر Dart في 11 وحدة).",
+            "en": "An offline music and video player for Android built with Flutter, using Clean Architecture (~40k lines of Dart across 11 feature modules)."
+          },
+          "points": [
+            {
+              "ar": "تطبيق مبادئ SOLID وأنماط التصميم (Repository، وحقن الاعتماديات، وObserver، وAdapter، وStrategy، وUse Case) مع أكثر من 960 اختبارًا آليًا، منها اختبارات تفرض حدود الطبقات.",
+              "en": "Applied SOLID and design patterns (Repository, DI, Observer, Adapter, Strategy, Use Case) with 960+ automated tests, including architecture tests that enforce layer boundaries."
+            },
+            {
+              "ar": "تشغيل في الخلفية مع أزرار شاشة القفل، والانتقال التدريجي بين الأغاني، ومعادل صوت أصلي، وويدجت للشاشة الرئيسية بكود Kotlin عبر Platform Channels.",
+              "en": "Background playback with lock-screen controls, crossfade, a native equalizer and a home-screen widget, written in Kotlin through platform channels."
+            },
+            {
+              "ar": "كلمات أغانٍ متزامنة من وسوم الملف وملفات LRC وواجهة LRCLIB، مع إصلاح تجمّد الملفات الكبيرة باستخدام Isolates وقائمة كسولة، فصار التمرير أسرع 17 مرة.",
+              "en": "Synced lyrics from file tags, .lrc files and the LRCLIB API; fixed a freeze on large files with isolates and a lazy list, making scrolling 17× faster."
+            },
+            {
+              "ar": "تشغيل الفيديو مع صورة داخل صورة وترجمات SRT/VTT، وإحصاءات الاستماع، ودعم كامل للعربية والإنجليزية من اليمين لليسار مع الوضعين الفاتح والداكن.",
+              "en": "Video with picture-in-picture and SRT/VTT subtitles, listening stats, and full English/Arabic right-to-left support with light and dark themes."
+            }
+          ],
+          "tags": [
+            "Flutter",
+            "BLoC",
+            "Clean Architecture",
+            "SOLID",
+            "Isar",
+            "Kotlin",
+            "audio_service",
+            "Testing"
+          ],
+          "links": [
+            {
+              "label": {
+                "ar": "GitHub",
+                "en": "GitHub"
+              },
+              "url": "https://github.com/Adel-Saeed21/Melodix"
+            }
+          ]
+        },
+        {
           "id": "nomad",
-          "image": "",
+          "image": "/projects/nomad.webp",
           "title": {
             "ar": "Nomad Test Agent",
             "en": "Nomad Test Agent"
@@ -166,7 +219,7 @@
         },
         {
           "id": "sehhalink",
-          "image": "",
+          "image": "/projects/sehhalink.webp",
           "title": {
             "ar": "صحة لينك",
             "en": "SehhaLink"
@@ -215,7 +268,7 @@
         },
         {
           "id": "attendo",
-          "image": "",
+          "image": "/projects/attendo.webp",
           "title": {
             "ar": "Attendo",
             "en": "Attendo"
@@ -266,7 +319,7 @@
         },
         {
           "id": "quizroom",
-          "image": "",
+          "image": "/projects/quizroom.webp",
           "title": {
             "ar": "Quiz-room",
             "en": "Quiz-room"
