@@ -52,7 +52,7 @@ Images show in grayscale and turn to color on hover.
 | Path | What it is |
 | --- | --- |
 | `data/content.json` | All site content (the editor reads and writes this) |
-| `public/Adel_Saeed_CV.pdf` | CV served by the "Download CV" button |
+| `public/Adel_Saeed_Software_Engineer_CV.pdf` | CV served by the "Download CV" button |
 | `app/[lang]/layout.tsx` | HTML shell, fonts, per-language SEO metadata |
 | `app/[lang]/page.tsx` | The page + schema.org Person data |
 | `app/[lang]/opengraph-image.tsx` | Social preview image (LinkedIn, WhatsApp, X…) |
