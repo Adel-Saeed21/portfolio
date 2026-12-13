@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { SECTION_TYPES, TYPE_FIELDS, type Entry, type Section, type SectionType } from '@/lib/types';
+import { SECTION_TYPES, TYPE_FIELDS, type Entry, type Section, type SectionType, type PreviewDevice } from '@/lib/types';
 import type { UIKey } from '@/lib/i18n';
 import { newEntry } from '@/lib/utils';
 import { useApp } from '../Providers';
@@ -124,6 +124,18 @@ export default function SectionEditor({
                     {f.tags && <TagsField label={t('tags')} hint={t('tags_hint')} tags={it.tags} onChange={(tags) => setItem(i, { tags })} />}
                     {f.links && <LinksField links={it.links} onChange={(links) => setItem(i, { links })} />}
                     {f.image && <TextField label={t('item_image')} hint={t('item_image_hint')} value={it.image ?? ''} onChange={(image) => setItem(i, { image })} />}
+                    {f.preview && (
+                      <>
+                        <TextField label={t('item_preview')} hint={t('item_preview_hint')} value={it.preview ?? ''} onChange={(preview) => setItem(i, { preview: preview || undefined })} />
+                        <label className="field">
+                          <span className="field-label">{t('item_preview_device')}</span>
+                          <select value={it.previewDevice ?? 'phone'} onChange={(e) => setItem(i, { previewDevice: e.target.value as PreviewDevice })}>
+                            <option value="phone">{t('device_phone')}</option>
+                            <option value="desktop">{t('device_desktop')}</option>
+                          </select>
+                        </label>
+                      </>
+                    )}
                   </div>
                 )}
               </div>

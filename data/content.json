@@ -16,6 +16,10 @@
       "ar": "المركز الأول — هاكاثون NASA Space Apps، أسيوط",
       "en": "1st Place — NASA Space Apps Hackathon, Assiut"
     },
+    "availability": {
+      "ar": "متاح لوظائف Flutter",
+      "en": "Open to Flutter roles"
+    },
     "location": {
       "ar": "مصر",
       "en": "Egypt"
@@ -24,7 +28,59 @@
     "phone": "01020237163",
     "github": "https://github.com/Adel-Saeed21",
     "linkedin": "https://www.linkedin.com/in/adel-saeed-768675280",
-    "cv": "/Adel_Saeed_Software_Engineer_CV.pdf"
+    "cv": "/Adel_Saeed_Software_Engineer_CV.pdf",
+    "stats": [
+      {
+        "value": "6",
+        "label": {
+          "ar": "مشاريع مبنية",
+          "en": "projects built"
+        }
+      },
+      {
+        "value": "65k+",
+        "label": {
+          "ar": "سطر Dart",
+          "en": "lines of Dart"
+        }
+      },
+      {
+        "value": "960+",
+        "label": {
+          "ar": "اختبار آلي في Melodix",
+          "en": "automated tests in Melodix"
+        }
+      },
+      {
+        "value": "17×",
+        "label": {
+          "ar": "تمرير أسرع بعد التحسين",
+          "en": "faster scrolling after a fix"
+        }
+      }
+    ],
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Kotlin",
+      "Riverpod",
+      "BLoC",
+      "Clean Architecture",
+      "Firebase",
+      "Supabase",
+      "Drift",
+      "Isar",
+      "Dio",
+      "Fastlane",
+      "GitHub Actions",
+      "Docker",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Laravel",
+      "Sentry",
+      "Claude Code"
+    ]
   },
   "sections": [
     {
@@ -106,6 +162,8 @@
         {
           "id": "melodix",
           "image": "/projects/melodix.webp",
+          "preview": "/projects/previews/melodix.mp4",
+          "previewDevice": "phone",
           "title": {
             "ar": "Melodix",
             "en": "Melodix"
@@ -115,35 +173,29 @@
             "en": "Music & video player — Flutter"
           },
           "description": {
-            "ar": "مشغّل موسيقى وفيديو لأندرويد يعمل دون إنترنت على وسائط الهاتف، مبني بـ Flutter بالبنية النظيفة (حوالي 40 ألف سطر Dart في 11 وحدة).",
-            "en": "An offline music and video player for Android built with Flutter, using Clean Architecture (~40k lines of Dart across 11 feature modules)."
+            "ar": "مشغّل موسيقى وفيديو لأندرويد يعمل دون إنترنت، مبني بـ Flutter والبنية النظيفة.",
+            "en": "An offline music and video player for Android, built with Flutter and Clean Architecture."
           },
           "points": [
             {
-              "ar": "تطبيق مبادئ SOLID وأنماط التصميم (Repository، وحقن الاعتماديات، وObserver، وAdapter، وStrategy، وUse Case) مع أكثر من 960 اختبارًا آليًا، منها اختبارات تفرض حدود الطبقات.",
-              "en": "Applied SOLID and design patterns (Repository, DI, Observer, Adapter, Strategy, Use Case) with 960+ automated tests, including architecture tests that enforce layer boundaries."
+              "ar": "مبادئ SOLID وأنماط التصميم مع أكثر من 960 اختبارًا آليًا، منها اختبارات تفرض حدود الطبقات.",
+              "en": "SOLID and design patterns with 960+ automated tests, including tests that enforce layer boundaries."
             },
             {
-              "ar": "تشغيل في الخلفية مع أزرار شاشة القفل، والانتقال التدريجي بين الأغاني، ومعادل صوت أصلي، وويدجت للشاشة الرئيسية بكود Kotlin عبر Platform Channels.",
-              "en": "Background playback with lock-screen controls, crossfade, a native equalizer and a home-screen widget, written in Kotlin through platform channels."
+              "ar": "تشغيل في الخلفية مع أزرار شاشة القفل، ومعادل صوت أصلي، وويدجت للشاشة الرئيسية بكود Kotlin.",
+              "en": "Background playback with lock-screen controls, a native equalizer and a home-screen widget written in Kotlin."
             },
             {
-              "ar": "كلمات أغانٍ متزامنة من وسوم الملف وملفات LRC وواجهة LRCLIB، مع إصلاح تجمّد الملفات الكبيرة باستخدام Isolates وقائمة كسولة، فصار التمرير أسرع 17 مرة.",
-              "en": "Synced lyrics from file tags, .lrc files and the LRCLIB API; fixed a freeze on large files with isolates and a lazy list, making scrolling 17× faster."
-            },
-            {
-              "ar": "تشغيل الفيديو مع صورة داخل صورة وترجمات SRT/VTT، وإحصاءات الاستماع، ودعم كامل للعربية والإنجليزية من اليمين لليسار مع الوضعين الفاتح والداكن.",
-              "en": "Video with picture-in-picture and SRT/VTT subtitles, listening stats, and full English/Arabic right-to-left support with light and dark themes."
+              "ar": "كلمات متزامنة، وفيديو مع صورة داخل صورة وترجمات؛ وتمرير أسرع 17 مرة في المكتبات الكبيرة باستخدام Isolates.",
+              "en": "Synced lyrics and video with picture-in-picture and subtitles; scrolling large libraries made 17× faster with isolates."
             }
           ],
           "tags": [
             "Flutter",
             "BLoC",
             "Clean Architecture",
-            "SOLID",
             "Isar",
             "Kotlin",
-            "audio_service",
             "Testing"
           ],
           "links": [
@@ -164,41 +216,92 @@
           ]
         },
         {
-          "id": "nomad",
-          "image": "/projects/nomad.webp",
+          "id": "nomad-mobile",
+          "image": "/projects/nomad-mobile.webp",
+          "preview": "/projects/previews/nomad-mobile.mp4",
+          "previewDevice": "phone",
           "title": {
-            "ar": "Nomad Test Agent",
-            "en": "Nomad Test Agent"
+            "ar": "Nomad — وكيل الاختبار الذكي (الجوال)",
+            "en": "Nomad — AI Test Agent (Mobile)"
           },
           "subtitle": {
-            "ar": "Next.js وFlutter",
-            "en": "Next.js & Flutter"
+            "ar": "تطبيق Flutter — أندرويد وiOS",
+            "en": "Flutter app — Android & iOS"
           },
           "description": {
-            "ar": "تطبيق ويب متجاوب مبني بـ Next.js وReact، مع نسخة Flutter متعددة المنصات قيد التطوير.",
-            "en": "A responsive web app built with Next.js and React, with a cross-platform Flutter version in progress."
+            "ar": "تطبيق جوال لوكيل ذكاء اصطناعي يختبر تطبيقات الويب كمستخدم حقيقي: تصف الرحلة بلغة عادية وتتابع تنفيذها مباشرةً.",
+            "en": "Mobile app for an AI agent that tests web apps like a real user: describe a journey in plain language and watch it run live."
           },
           "points": [
             {
-              "ar": "استخدام React Query مع التخزين المؤقت لتحسين جلب البيانات وتقليل الطلبات غير الضرورية.",
-              "en": "React Query with caching to optimise data fetching and cut unnecessary API requests."
+              "ar": "تنفيذ مباشر للاختبارات عبر Server-Sent Events مع الإيقاف المؤقت والاستئناف والإيقاف.",
+              "en": "Live test runs over Server-Sent Events, with pause, resume and stop."
             },
             {
-              "ar": "دعم الوضعين الفاتح والداكن وتحسين استجابة الواجهة.",
-              "en": "Light and dark modes with improved UI responsiveness."
+              "ar": "إشعارات فورية عبر Firebase مع روابط عميقة تفتح تقرير الاختبار.",
+              "en": "Push notifications with Firebase and deep links that open the run's report."
             },
             {
-              "ar": "نسخة Flutter ببنية نظيفة وRiverpod وحقن الاعتماديات وقاعدة بيانات Drift محلية.",
-              "en": "Flutter version with Clean Architecture, Riverpod, dependency injection and a local Drift database."
+              "ar": "بنية نظيفة مع Riverpod، وتخزين محلي للعمل دون إنترنت عبر Drift.",
+              "en": "Clean Architecture with Riverpod, and an offline cache in Drift."
+            }
+          ],
+          "tags": [
+            "Flutter",
+            "Riverpod",
+            "Clean Architecture",
+            "Drift",
+            "Firebase"
+          ],
+          "links": [
+            {
+              "label": {
+                "ar": "عرض تجريبي",
+                "en": "Demo"
+              },
+              "url": "/demos/nomad-mobile.mp4"
+            },
+            {
+              "label": {
+                "ar": "GitHub",
+                "en": "GitHub"
+              },
+              "url": "https://github.com/Nomad-AI-Agent/test_agent_mobile"
+            }
+          ]
+        },
+        {
+          "id": "nomad-web",
+          "image": "/projects/nomad.webp",
+          "preview": "/projects/previews/nomad-web.mp4",
+          "previewDevice": "desktop",
+          "title": {
+            "ar": "Nomad — وكيل الاختبار الذكي (الويب)",
+            "en": "Nomad — AI Test Agent (Web)"
+          },
+          "subtitle": {
+            "ar": "لوحة تحكم Next.js وReact",
+            "en": "Next.js & React dashboard"
+          },
+          "description": {
+            "ar": "لوحة التحكم على الويب لـ Nomad: إنشاء الاختبارات ومتابعة الوكيل مباشرةً وقراءة تقريره.",
+            "en": "The web dashboard for Nomad: create test runs, follow the agent live and read its report."
+          },
+          "points": [
+            {
+              "ar": "React Query مع التخزين المؤقت لتقليل الطلبات غير الضرورية.",
+              "en": "React Query with caching to cut unnecessary API requests."
+            },
+            {
+              "ar": "سجل تنفيذ مباشر واختبارات بعدة أدوار، مع الوضعين الفاتح والداكن.",
+              "en": "Live execution log and multi-role runs, with light and dark modes."
             }
           ],
           "tags": [
             "Next.js",
             "React",
             "React Query",
-            "Flutter",
-            "Riverpod",
-            "Drift"
+            "TypeScript"
           ],
           "links": [
             {
@@ -210,23 +313,18 @@
             },
             {
               "label": {
-                "ar": "GitHub — الويب",
-                "en": "GitHub — Web"
+                "ar": "GitHub",
+                "en": "GitHub"
               },
               "url": "https://github.com/Nomad-AI-Agent/Test-Agent-Frontend"
-            },
-            {
-              "label": {
-                "ar": "GitHub — الجوال",
-                "en": "GitHub — Mobile"
-              },
-              "url": "https://github.com/Nomad-AI-Agent/test_agent_mobile"
             }
           ]
         },
         {
           "id": "sehhalink",
           "image": "/projects/sehhalink.webp",
+          "preview": "/projects/previews/sehhalink.mp4",
+          "previewDevice": "phone",
           "title": {
             "ar": "صحة لينك",
             "en": "SehhaLink"
@@ -276,6 +374,8 @@
         {
           "id": "attendo",
           "image": "/projects/attendo.webp",
+          "preview": "/projects/previews/attendo.mp4",
+          "previewDevice": "phone",
           "title": {
             "ar": "Attendo",
             "en": "Attendo"
@@ -334,6 +434,8 @@
         {
           "id": "quizroom",
           "image": "/projects/quizroom.webp",
+          "preview": "/projects/previews/quizroom.mp4",
+          "previewDevice": "desktop",
           "title": {
             "ar": "Quiz-room",
             "en": "Quiz-room"
@@ -504,7 +606,15 @@
             "ar": "توليد الكود وCI/CD وDevOps",
             "en": "Codegen, CI/CD & DevOps"
           },
-          "tags": ["Freezed", "json_serializable", "Fastlane", "Codemagic", "GitHub Actions", "Docker", "Containers"]
+          "tags": [
+            "Freezed",
+            "json_serializable",
+            "Fastlane",
+            "Codemagic",
+            "GitHub Actions",
+            "Docker",
+            "Containers"
+          ]
         },
         {
           "id": "s8",

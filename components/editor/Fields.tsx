@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { Bi, LinkItem } from '@/lib/types';
+import type { Bi, LinkItem, Stat } from '@/lib/types';
 import { emptyBi } from '@/lib/utils';
 import { useApp } from '../Providers';
 import { Plus, Trash } from '../Icons';
@@ -140,6 +140,33 @@ export function LinksField({ links, onChange }: { links?: LinkItem[]; onChange: 
       ))}
       <button type="button" className="tool-btn add-btn" onClick={() => onChange([...list, { label: emptyBi(), url: '' }])}>
         <Plus size={15} /> {t('add_link')}
+      </button>
+    </div>
+  );
+}
+
+/** The hero's key numbers: a number and its bilingual label */
+export function StatsField({ stats, onChange }: { stats?: Stat[]; onChange: (v: Stat[]) => void }) {
+  const { t } = useApp();
+  const list = stats ?? [];
+  const set = (i: number, patch: Partial<Stat>) => onChange(list.map((s, k) => (k === i ? { ...s, ...patch } : s)));
+  return (
+    <div className="field">
+      <span className="field-label">{t('stats')}</span>
+      <span className="hint">{t('stats_hint')}</span>
+      {list.map((s, i) => (
+        <div key={i} className="repeat-row link-row">
+          <div className="link-fields">
+            <input dir="ltr" placeholder="960+" aria-label={t('stat_value')} value={s.value} onChange={(e) => set(i, { value: e.target.value })} />
+            <BiInputs label={t('stats')} value={s.label} onChange={(label) => set(i, { label })} />
+          </div>
+          <button type="button" className="tool-btn icon-only danger" aria-label={t('remove')} title={t('remove')} onClick={() => onChange(list.filter((_, k) => k !== i))}>
+            <Trash size={15} />
+          </button>
+        </div>
+      ))}
+      <button type="button" className="tool-btn add-btn" onClick={() => onChange([...list, { value: '', label: emptyBi() }])}>
+        <Plus size={15} /> {t('add_stat')}
       </button>
     </div>
   );

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { Entry, LinkItem, Section } from '@/lib/types';
 import { useApp } from './Providers';
 import Modal from './editor/Modal';
+import { DemoPeek, useHoldToPeek } from './DemoPeek';
 import { ArrowUpRight, Down, Eye, EyeOff, Github, Pencil, Play, Trash, Up } from './Icons';
 
 export type SectionControls = {
@@ -99,6 +100,7 @@ function Tags({ tags }: { tags?: string[] }) {
 function Body({ section }: { section: Section }) {
   const { t, tr } = useApp();
   const [chooser, setChooser] = useState<Entry | null>(null);
+  const hold = useHoldToPeek();
 
   const openEntry = (e: Entry) => {
     const links = realLinks(e.links);
@@ -122,8 +124,8 @@ function Body({ section }: { section: Section }) {
     case 'timeline':
       return (
         <ol className="timeline">
-          {section.items.map((e) => (
-            <li key={e.id}>
+          {section.items.map((e, n) => (
+            <li key={e.id} style={{ '--i': n } as React.CSSProperties}>
               <span className="period">{tr(e.period)}</span>
               <article className="tl-entry">
                 <header className="tl-head">
@@ -139,49 +141,68 @@ function Body({ section }: { section: Section }) {
         </ol>
       );
 
-    case 'cards':
+    case 'cards': {
       return (
-        <div className="cards">
-          {section.items.map((e, i) => {
-            const clickable = realLinks(e.links).length > 0;
-            return (
-              <article key={e.id} className={`card${clickable ? ' is-clickable' : ''}`}>
-                {clickable && (
-                  <button type="button" className="card-hit" onClick={() => openEntry(e)} aria-label={`${t('open_project')}: ${tr(e.title)}`} />
-                )}
-                {e.image && (
-                  <div className="card-media">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={e.image} alt={tr(e.title)} loading="lazy" decoding="async" />
-                  </div>
-                )}
-                <div className="card-top">
-                  <span className="card-index">{String(i + 1).padStart(2, '0')}</span>
-                  {clickable && (
-                    <span className="card-cta" aria-hidden="true">
-                      {t('open_project')}
-                      <ArrowUpRight size={14} />
-                    </span>
+        <>
+          <div className="cards">
+            {section.items.map((e, i) => {
+              const clickable = realLinks(e.links).length > 0;
+              return (
+                <article
+                  key={e.id}
+                  id={`p-${e.id}`}
+                  className={`card${clickable ? ' is-clickable' : ''}${e.preview ? ' has-peek' : ''}${hold.peek?.entry.id === e.id ? ' is-peeking' : ''}`}
+                  style={{ '--i': i } as React.CSSProperties}
+                  {...hold.bind(e)}
+                >
+                  {clickable && <button type="button" className="card-hit" onClick={() => openEntry(e)} aria-label={`${t('open_project')}: ${tr(e.title)}`} />}
+                  {e.image && (
+                    <div className="card-media">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={e.image} alt={tr(e.title)} loading="lazy" decoding="async" draggable={false} />
+                      {e.preview && (
+                        <button
+                          type="button"
+                          className="peek-btn"
+                          onClick={(ev) => hold.openSticky(e, ev.currentTarget)}
+                          aria-label={`${t('peek_open')}: ${tr(e.title)}`}
+                        >
+                          <Play size={13} />
+                          {t('peek_hint')}
+                        </button>
+                      )}
+                    </div>
                   )}
-                </div>
-                <h3>{tr(e.title)}</h3>
-                {tr(e.subtitle) && <p className="subtitle">{tr(e.subtitle)}</p>}
-                {tr(e.description) && <p className="desc">{tr(e.description)}</p>}
-                <Points entry={e} />
-                <Tags tags={e.tags} />
-                <Links links={e.links} />
-              </article>
-            );
-          })}
-          {chooser && <LinkChooser entry={chooser} onClose={() => setChooser(null)} />}
-        </div>
+                  <div className="card-top">
+                    <span className="card-index">{String(i + 1).padStart(2, '0')}</span>
+                    {clickable && (
+                      <span className="card-cta" aria-hidden="true">
+                        {t('open_project')}
+                        <ArrowUpRight size={14} />
+                      </span>
+                    )}
+                  </div>
+                  <h3>{tr(e.title)}</h3>
+                  {tr(e.subtitle) && <p className="subtitle">{tr(e.subtitle)}</p>}
+                  {tr(e.description) && <p className="desc">{tr(e.description)}</p>}
+                  <Points entry={e} />
+                  <Tags tags={e.tags} />
+                  <Links links={e.links} />
+                </article>
+              );
+            })}
+            {chooser && <LinkChooser entry={chooser} onClose={() => setChooser(null)} />}
+            {hold.peek && <DemoPeek peek={hold.peek} onClose={hold.close} onStick={() => hold.setPeek((p) => p && { ...p, sticky: true })} />}
+          </div>
+        </>
       );
+    }
 
     case 'chips':
       return (
         <dl className="skill-table">
-          {section.items.map((e) => (
-            <div key={e.id} className="skill-row">
+          {section.items.map((e, n) => (
+            <div key={e.id} className="skill-row" style={{ '--i': n } as React.CSSProperties}>
               <dt>{tr(e.title)}</dt>
               <dd>
                 <Tags tags={e.tags} />
@@ -194,8 +215,8 @@ function Body({ section }: { section: Section }) {
     case 'list':
       return (
         <ul className="orn-list">
-          {section.items.map((e) => (
-            <li key={e.id}>
+          {section.items.map((e, n) => (
+            <li key={e.id} style={{ '--i': n } as React.CSSProperties}>
               <div className="orn-text">
                 <strong>{tr(e.title)}</strong>
                 {tr(e.subtitle) && <span className="subtitle">{tr(e.subtitle)}</span>}
@@ -208,35 +229,49 @@ function Body({ section }: { section: Section }) {
   }
 }
 
-export default function SectionView({
-  section,
-  index,
-  editMode,
-  controls,
-}: {
-  section: Section;
-  index: number;
-  editMode: boolean;
-  controls: SectionControls;
-}) {
+export default function SectionView({ section, index, editMode, controls }: { section: Section; index: number; editMode: boolean; controls: SectionControls }) {
   const { t, tr } = useApp();
   const empty = section.type === 'text' ? !tr(section.body) : section.items.length === 0;
 
   return (
-    <section id={section.id} className={`page-section${!section.visible ? ' is-hidden' : ''}${editMode ? ' is-editable' : ''}`}>
+    <section
+      id={section.id}
+      className={`page-section${!section.visible ? ' is-hidden' : ''}${editMode ? ' is-editable' : ''}`}
+      data-reveal={editMode ? undefined : ''}
+    >
       {editMode && (
         <div className="sec-tools" role="toolbar" aria-label={tr(section.title)}>
           {!section.visible && <span className="hidden-badge">{t('hidden')}</span>}
           <button type="button" className="tool-btn" onClick={controls.onEdit}>
             <Pencil size={16} /> {t('edit')}
           </button>
-          <button type="button" className="tool-btn icon-only" onClick={controls.onUp} disabled={controls.isFirst} aria-label={t('move_up')} title={t('move_up')}>
+          <button
+            type="button"
+            className="tool-btn icon-only"
+            onClick={controls.onUp}
+            disabled={controls.isFirst}
+            aria-label={t('move_up')}
+            title={t('move_up')}
+          >
             <Up size={16} />
           </button>
-          <button type="button" className="tool-btn icon-only" onClick={controls.onDown} disabled={controls.isLast} aria-label={t('move_down')} title={t('move_down')}>
+          <button
+            type="button"
+            className="tool-btn icon-only"
+            onClick={controls.onDown}
+            disabled={controls.isLast}
+            aria-label={t('move_down')}
+            title={t('move_down')}
+          >
             <Down size={16} />
           </button>
-          <button type="button" className="tool-btn icon-only" onClick={controls.onToggle} aria-label={section.visible ? t('hide') : t('show')} title={section.visible ? t('hide') : t('show')}>
+          <button
+            type="button"
+            className="tool-btn icon-only"
+            onClick={controls.onToggle}
+            aria-label={section.visible ? t('hide') : t('show')}
+            title={section.visible ? t('hide') : t('show')}
+          >
             {section.visible ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
           <button type="button" className="tool-btn icon-only danger" onClick={controls.onDelete} aria-label={t('delete')} title={t('delete')}>

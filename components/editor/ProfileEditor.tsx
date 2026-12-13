@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { Profile } from '@/lib/types';
 import { useApp } from '../Providers';
 import Modal from './Modal';
-import { BiField, TextField } from './Fields';
+import { BiField, StatsField, TagsField, TextField } from './Fields';
 
 export default function ProfileEditor({ initial, onSave, onClose }: { initial: Profile; onSave: (p: Profile) => void; onClose: () => void }) {
   const { t } = useApp();
@@ -30,6 +30,9 @@ export default function ProfileEditor({ initial, onSave, onClose }: { initial: P
       <BiField label={t('role')} value={p.role} onChange={(v) => set('role', v)} />
       <BiField label={t('tagline')} value={p.tagline} onChange={(v) => set('tagline', v)} multiline />
       <BiField label={t('highlight')} value={p.highlight} onChange={(v) => set('highlight', v)} />
+      <BiField label={t('availability')} value={p.availability} onChange={(v) => set('availability', v)} />
+      <StatsField stats={p.stats} onChange={(v) => set('stats', v)} />
+      <TagsField label={t('stack')} hint={t('stack_hint')} tags={p.stack} onChange={(v) => set('stack', v)} />
       <BiField label={t('location')} value={p.location} onChange={(v) => set('location', v)} />
       <div className="grid-2">
         <TextField label={t('email')} type="email" value={p.email} onChange={(v) => set('email', v)} />

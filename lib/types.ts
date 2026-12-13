@@ -18,7 +18,14 @@ export type Entry = {
   links?: LinkItem[];
   /** Screenshot or cover image URL (cards only), e.g. /projects/nomad.png */
   image?: string;
+  /** Short muted clip played inside a device frame while the card is held,
+   *  e.g. /projects/previews/nomad-mobile.mp4 (a .webp beside it is its poster) */
+  preview?: string;
+  /** Frame drawn around the preview clip (default: phone) */
+  previewDevice?: PreviewDevice;
 };
+
+export type PreviewDevice = 'phone' | 'desktop';
 
 export type SectionType = 'text' | 'timeline' | 'cards' | 'chips' | 'list';
 
@@ -43,7 +50,15 @@ export type Profile = {
   github: string;
   linkedin: string;
   cv: string;
+  /** Key numbers shown under the hero, e.g. { value: '960+', label: 'automated tests' } */
+  stats?: Stat[];
+  /** "Open to work" badge in the hero, e.g. "Available for Flutter roles" */
+  availability?: Bi;
+  /** The tools that scroll past under the hero */
+  stack?: string[];
 };
+
+export type Stat = { value: string; label: Bi };
 
 export type Content = { profile: Profile; sections: Section[] };
 
@@ -52,11 +67,11 @@ export const SECTION_TYPES: SectionType[] = ['text', 'timeline', 'cards', 'chips
 /** Which entry fields each section type uses */
 export const TYPE_FIELDS: Record<
   SectionType,
-  Partial<Record<'subtitle' | 'period' | 'description' | 'points' | 'tags' | 'links' | 'image', true>>
+  Partial<Record<'subtitle' | 'period' | 'description' | 'points' | 'tags' | 'links' | 'image' | 'preview', true>>
 > = {
   text: {},
   timeline: { subtitle: true, period: true, description: true, points: true, links: true },
-  cards: { subtitle: true, description: true, points: true, tags: true, links: true, image: true },
+  cards: { subtitle: true, description: true, points: true, tags: true, links: true, image: true, preview: true },
   chips: { tags: true },
   list: { subtitle: true, links: true },
 };

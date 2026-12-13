@@ -6,6 +6,7 @@ import { isContent, newSection } from '@/lib/utils';
 import { useApp } from './Providers';
 import Header from './Header';
 import Hero from './Hero';
+import TechMarquee from './TechMarquee';
 import SectionView from './SectionView';
 import Footer from './Footer';
 import Contact from './Contact';
@@ -118,6 +119,12 @@ export default function Portfolio({ initial, admin = false }: { initial: Content
   };
 
   const shown = content.sections.filter((s) => editMode || s.visible);
+  useScrollReveal(!editMode, shown.length);
+  // The mobile apps' demos play on the phone in the hero
+  const showcase = content.sections
+    .filter((s) => s.visible && s.type === 'cards')
+    .flatMap((s) => s.items)
+    .filter((e) => e.preview && (e.previewDevice ?? 'phone') === 'phone');
   const navSections = content.sections.filter((s) => s.visible);
   const name = tr(content.profile.name);
 
@@ -130,7 +137,8 @@ export default function Portfolio({ initial, admin = false }: { initial: Content
       <Header name={name} sections={navSections} />
 
       <main id="main" className={editMode ? 'with-edit-bar' : undefined}>
-        <Hero profile={content.profile} editMode={editMode} onEdit={() => setEditing({ kind: 'profile' })} />
+        <Hero profile={content.profile} showcase={showcase} editMode={editMode} onEdit={() => setEditing({ kind: 'profile' })} />
+        <TechMarquee stack={content.profile.stack} />
 
         {shown.map((sec, idx) => (
           <SectionView
@@ -210,4 +218,52 @@ export default function Portfolio({ initial, admin = false }: { initial: Content
       )}
     </>
   );
+}
+
+/**
+ * Sections rise into view as they're scrolled to. Marks them with `data-in`
+ * (not a class, so React re-renders never take it off). Whatever is already
+ * on screen is shown at once, so nothing blinks on load.
+ */
+function useScrollReveal(enabled: boolean, count: number) {
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!enabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.remove('js-reveal');
+      return;
+    }
+    const els = [...document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-in])')];
+    for (const el of els) if (el.getBoundingClientRect().top < window.innerHeight * 0.9) el.dataset.in = '';
+    root.classList.add('js-reveal');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          (e.target as HTMLElement).dataset.in = '';
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    for (const el of els) if (!('in' in el.dataset)) io.observe(el);
+    // A jump (menu link, #anchor) can skip past sections without them ever
+    // crossing the viewport: anything above the screen counts as seen.
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        for (const el of els) {
+          if ('in' in el.dataset || el.getBoundingClientRect().top > window.innerHeight) continue;
+          el.dataset.in = '';
+          io.unobserve(el);
+        }
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [enabled, count]);
 }
