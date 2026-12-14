@@ -2931,6 +2931,19 @@ html[dir] .hero .hero-stats > li:first-child {
 .skill-row .tags li {
   background: var(--bg);
 }
+/* Must out-rank the rule above, or the text turns white on a white pill */
+@media (hover: hover) {
+  .skill-row .tags li:hover {
+    background: var(--invert-bg);
+    border-color: var(--invert-bg);
+    color: var(--invert-ink);
+  }
+}
+@media (hover: none) {
+  .skill-row .tags li:hover {
+    background: var(--bg);
+  }
+}
 
 /* Lists */
 .orn-list {
