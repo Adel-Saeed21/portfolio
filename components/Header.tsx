@@ -37,7 +37,7 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
-export default function Header({ name, sections }: { name: string; sections: Section[] }) {
+export default function Header({ name, role, sections }: { name: string; role?: string; sections: Section[] }) {
   const { t, tr, lang, theme, toggleLang, toggleTheme } = useApp();
   const initial = name.trim().charAt(0) || '·';
   const links = [...sections.map((s) => ({ id: s.id, label: tr(s.title) })), { id: 'contact', label: t('contact_nav') }];
@@ -60,19 +60,25 @@ export default function Header({ name, sections }: { name: string; sections: Sec
 
   return (
     <header className={`site-header${menuOpen ? ' menu-open' : ''}`}>
+      {/* Phones: tapping outside the open menu closes it */}
+      {menuOpen && <button type="button" className="nav-scrim" tabIndex={-1} aria-hidden="true" onClick={() => setMenuOpen(false)} />}
       <div className="header-inner">
         <a href="#top" className="brand">
           <span className="brand-mark" aria-hidden="true">
             {initial}
           </span>
-          <span className="brand-name">{name}</span>
+          <span className="brand-text">
+            <span className="brand-name">{name}</span>
+            {role && <span className="brand-role">{role}</span>}
+          </span>
         </a>
         <nav id="site-nav" className="main-nav" aria-label={lang === 'ar' ? 'أقسام الصفحة' : 'Page sections'}>
-          {links.map((l) => (
+          {links.map((l, n) => (
             <a
               key={l.id}
               href={`#${l.id}`}
-              className={active === l.id ? 'active' : undefined}
+              className={[l.id === 'contact' && 'nav-cta', active === l.id && 'active'].filter(Boolean).join(' ') || undefined}
+              style={{ '--n': n } as React.CSSProperties}
               aria-current={active === l.id ? 'location' : undefined}
               onClick={() => setMenuOpen(false)}
             >

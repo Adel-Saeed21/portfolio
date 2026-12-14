@@ -134,7 +134,7 @@ export default function Portfolio({ initial, admin = false }: { initial: Content
       <a href="#main" className="skip-link">
         {t('skip')}
       </a>
-      <Header name={name} sections={navSections} />
+      <Header name={name} role={tr(content.profile.role)} sections={navSections} />
 
       <main id="main" className={editMode ? 'with-edit-bar' : undefined}>
         <Hero profile={content.profile} showcase={showcase} editMode={editMode} onEdit={() => setEditing({ kind: 'profile' })} />

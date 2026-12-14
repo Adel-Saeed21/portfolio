@@ -114,6 +114,9 @@ const en = {
   linkedin: 'LinkedIn URL',
   cv: 'CV file URL',
   download_cv: 'Download CV',
+  call: 'Call',
+  email_short: 'Email',
+  swipe: 'Swipe to see more',
   rights: 'All rights reserved',
 };
 
@@ -235,6 +238,9 @@ const ar: Record<UIKey, string> = {
   linkedin: 'رابط LinkedIn',
   cv: 'رابط ملف السيرة الذاتية',
   download_cv: 'تحميل السيرة الذاتية',
+  call: 'اتصال',
+  email_short: 'البريد',
+  swipe: 'اسحب لرؤية المزيد',
   rights: 'جميع الحقوق محفوظة',
 };
 

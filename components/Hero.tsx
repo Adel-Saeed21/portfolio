@@ -82,11 +82,21 @@ export default function Hero({
             </div>
 
             <ul className="hero-contacts">
+              {/* Phones: the email button above becomes a tile here */}
+              {profile.email && (
+                <li className="hc-mail">
+                  <a className="contact-link" href={`mailto:${profile.email}`}>
+                    <Mail size={16} />
+                    <span className="hc-short">{t('email_short')}</span>
+                  </a>
+                </li>
+              )}
               {profile.phone && (
                 <li>
                   <a className="contact-link" href={`tel:${profile.phone.replace(/\s/g, '')}`}>
                     <Phone size={16} />
-                    <bdi>{profile.phone}</bdi>
+                    <bdi className="hc-full">{profile.phone}</bdi>
+                    <span className="hc-short">{t('call')}</span>
                   </a>
                 </li>
               )}

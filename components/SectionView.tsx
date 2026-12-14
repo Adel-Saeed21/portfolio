@@ -194,6 +194,16 @@ function Body({ section }: { section: Section }) {
             {chooser && <LinkChooser entry={chooser} onClose={() => setChooser(null)} />}
             {hold.peek && <DemoPeek peek={hold.peek} onClose={hold.close} onStick={() => hold.setPeek((p) => p && { ...p, sticky: true })} />}
           </div>
+          {/* Phones: the cards scroll sideways; this shows how far along you are */}
+          {section.items.length > 1 && (
+            <div className="cards-nav" aria-hidden="true">
+              <span className="cards-bar" />
+              <span className="cards-hint">
+                {t('swipe')}
+                <ArrowUpRight size={13} />
+              </span>
+            </div>
+          )}
         </>
       );
     }
